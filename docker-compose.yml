@@ -1,0 +1,17 @@
+services:
+
+  mysql:
+    image: mysql:8.1
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: blog_db
+      MYSQL_USER: blog_user
+      MYSQL_PASSWORD: 1234
+    ports:
+      - 3306:3306
+    volumes:
+      - blog_db:/var/lib/mysql
+  
+volumes:
+  blog_db:
