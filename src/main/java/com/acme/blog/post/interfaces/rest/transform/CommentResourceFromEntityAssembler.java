@@ -21,6 +21,7 @@ public class CommentResourceFromEntityAssembler {
             comment.getId(),
             comment.getPostId().value(),
             comment.getAuthorId().value(),
+            comment.getAuthorFullName(),
             comment.getContent().value(),
             comment.getCreatedAt().toInstant(),
             comment.getUpdatedAt().toInstant()

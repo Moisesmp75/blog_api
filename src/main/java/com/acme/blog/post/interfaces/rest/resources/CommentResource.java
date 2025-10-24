@@ -12,6 +12,7 @@ public record CommentResource(
         Long id,
         Long postId,
         Long authorId,
+        String authorName,
         String content,
         Instant createdAt,
         Instant updatedAt

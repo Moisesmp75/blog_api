@@ -2,6 +2,7 @@ package com.acme.blog.profiles.application.acl;
 
 import com.acme.blog.profiles.domain.model.commands.CreateProfileCommand;
 import com.acme.blog.profiles.domain.model.queries.GetProfileByEmailQuery;
+import com.acme.blog.profiles.domain.model.queries.GetProfileByIdQuery;
 import com.acme.blog.profiles.domain.model.valueobjects.EmailAddress;
 import com.acme.blog.profiles.domain.services.ProfileCommandService;
 import com.acme.blog.profiles.domain.services.ProfileQueryService;
@@ -59,5 +60,10 @@ public class ProfilesContextFacadeImpl implements ProfilesContextFacade {
         return profile.isEmpty() ? Long.valueOf(0L) : profile.get().getId();
     }
 
-
+    // inherited javadoc
+    public String fetchAuthorFullNameByUserId(Long userId) {
+        var getProfileByUserIdQuery = new GetProfileByIdQuery(userId);
+        var profile = profileQueryService.handle(getProfileByUserIdQuery);
+        return profile.isEmpty() ? null : profile.get().getFullName();
+    }
 }

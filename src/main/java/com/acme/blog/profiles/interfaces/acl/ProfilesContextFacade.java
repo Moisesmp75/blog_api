@@ -25,4 +25,11 @@ public interface ProfilesContextFacade {
      * @return The profile ID
      */
     Long fetchProfileIdByEmail(String email);
+
+    /**
+     * Fetch an author full name by user ID
+     * @param userId The user ID
+     * @return The author full name
+     */
+    String fetchAuthorFullNameByUserId(Long userId);
 }

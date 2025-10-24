@@ -47,6 +47,11 @@ public class Comment extends AuditableModel {
     })
     private CommentContent content;
 
+    @Transient
+    private String authorFullName;
+    public void setAuthorFullName(String authorFullName) {
+        this.authorFullName = authorFullName;
+    }
     /**
      * Default constructor
      */

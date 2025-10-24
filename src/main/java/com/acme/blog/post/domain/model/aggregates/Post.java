@@ -46,7 +46,7 @@ public class Post extends AuditableAbstractAggregateRoot<Post> {
     @Column(length = 20)
     private PostStatus status;
 
-    @OneToMany(mappedBy = "postId", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "postId", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<Comment> comments;
 
     /**
